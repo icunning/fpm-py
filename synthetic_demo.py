@@ -181,14 +181,12 @@ obj = {
     }
 }
 
-f = 2  # REQUIRE ~2 TO GET HIGH-PASS IMAGES similar to experiment - ??????
+#f = 2  # REQUIRE ~2 TO GET HIGH-PASS IMAGES similar to experiment - ??????
 for i, (x, y) in enumerate(ledPositions):
-    xf = x * f
-    yf = y * f
     obj["captures"].append({
         "filename": f"im_{i}.npy",
         "wavelength": wavelengthGreen,
-        "led_positions": [{"x": f*x, "y": f*y, "z": z_height}]
+        "led_positions": [{"x": x, "y": y, "z": z_height}]
     })
 
 print(resultsDir)
