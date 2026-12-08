@@ -7,9 +7,24 @@ import numpy as np
 from imaged import ImageCrop, PtychStudy, SolverLearningRates, solve_study
 from imaged.core.metric_plots import save_metrics_summary
 from imaged.data.utils import get_default_device
+from tkinter import Tk, filedialog
+import sys
+
 
 # Select dataset
-dataset = "datasets/20260728-122052-usaf-g9"
+#dataset = "/Users/icunningham/Library/CloudStorage/Nextcloud-dqe.asuscomm.com-IanCunningham/fpmData/20261201-104742-Vevor 10x 10x bar pattern"
+dataset = "/Users/icunningham/Library/CloudStorage/Nextcloud-dqe.asuscomm.com-IanCunningham/fpmData/20261201-111323-Vevor 25x 10x Bar pattern"
+
+#root = Tk()     # working directory
+#root.withdraw()  # Hide the empty Tk window
+#dataset = filedialog.askdirectory(title="Select a folder")
+#root.destroy()
+
+if dataset:
+    print(f"Selected: {dataset}")
+
+
+
 
 CROP_SIZE = 616  # 616px window in the 1232x1232 frame
 CROP_TOP = 0
@@ -43,7 +58,8 @@ LOSS_EPSILON = 1e-2
 
 # Output directory
 timestamp = datetime.now().astimezone().strftime("%Y%m%d-%H%M%S")
-OUTPUT_DIR = Path(f"results/{Path(dataset).name}-{timestamp}")
+#OUTPUT_DIR = Path(f"results/{Path(dataset).name}-{timestamp}")
+OUTPUT_DIR = Path(f"{Path(dataset)}/result-{timestamp}")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 study = PtychStudy.load(

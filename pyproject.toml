@@ -30,6 +30,7 @@ imaged-dataset = "imaged.data.cli:main"
 
 [dependency-groups]
 dev = [
+    "hf>=2.6.0",
     "ruff>=0.15.11",
     "ty>=0.0.31",
 ]
